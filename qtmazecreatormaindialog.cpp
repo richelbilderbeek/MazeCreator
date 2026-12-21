@@ -63,25 +63,19 @@ void ribi::QtMazeCreatorMainDialog::resizeEvent(QResizeEvent*)
 
 void ribi::QtMazeCreatorMainDialog::keyPressEvent(QKeyEvent* event)
 {
-  if (event->type() == QEvent::KeyPress)
+  switch (event->key())
   {
-    //std::clog << "Key pressed\n";
-    switch (event->key())
-    {
-      case Qt::Key_Plus:
-          //std::clog << "Key plus pressed\n";
-          m_maze_sz+=4;
-          drawMaze();
-          resizeEvent(0);
-        break;
-      case Qt::Key_Minus:
-          //std::clog << "Key minus pressed\n";
-          if (m_maze_sz == 7) return;
-          m_maze_sz-=4;
-          drawMaze();
-          resizeEvent(0);
-        break;
-    }
+    case Qt::Key_Plus:
+      m_maze_sz+=4;
+      drawMaze();
+      resizeEvent(0);
+      break;
+    case Qt::Key_Minus:
+      if (m_maze_sz == 7) return;
+      m_maze_sz-=4;
+      drawMaze();
+      resizeEvent(0);
+      break;
   }
 }
 
@@ -108,22 +102,10 @@ void ribi::QtMazeCreatorMainDialog::drawMaze()
   {
     for (int x=0; x!=size; ++x)
     {
-      switch(maze[x][y])
-      {
-        case 0: //Road
-          i.setPixel(QPoint(x,y),QColor(255,255,255).rgb());
-          break;
-        case 1: //Wall
-          i.setPixel(QPoint(x,y),QColor(0,0,0).rgb());
-          break;
-        case 2: //Unexplorer
-          i.setPixel(QPoint(x,y),QColor(255,0,0).rgb());
-          break;
-        default:
-          std::cerr << maze[x][y] << '\n';
-          assert(!"Should not get here");
-          break;
-      }
+      //A created maze has only roads (0) and walls (1)
+      assert(maze[x][y] == 0 || maze[x][y] == 1);
+      const QColor color = maze[x][y] == 0 ? QColor(255,255,255) : QColor(0,0,0);
+      i.setPixel(QPoint(x,y),color.rgb());
     }
   }
   m_background->setPixmap(m_background->pixmap().fromImage(i));

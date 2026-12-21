@@ -7,13 +7,9 @@
 
 int ribi::MazeCreatorMenuDialog::ExecuteSpecific(const std::vector<std::string>& argv) noexcept
 {
-  const int argc = static_cast<int>(argv.size());
-  if (argc == 1)
-  {
-    std::cout << GetHelp() << '\n';
-    return 0;
-  }
-  return 0;
+  //This tool has no command-line options of its own
+  std::cout << GetHelp() << '\n';
+  return argv.size() == 1 ? 0 : 1;
 }
 
 ribi::About ribi::MazeCreatorMenuDialog::GetAbout() const noexcept
